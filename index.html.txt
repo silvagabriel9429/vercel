@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário - Montador de Móveis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔨 Calendário do Montador</h1>
+            <p>Gerencie seus agendamentos de montagem de móveis</p>
+        </div>
+
+        <div class="main-content">
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <div class="calendar-nav">
+                        <button class="nav-btn" onclick="changeMonth(-1)">←</button>
+                        <span class="month-year" id="monthYear"></span>
+                        <button class="nav-btn" onclick="changeMonth(1)">→</button>
+                    </div>
+                    <button class="btn-primary" onclick="openModal()">+ Novo Agendamento</button>
+                </div>
+
+                <div class="calendar-grid" id="calendar">
+                    <div class="day-header">Dom</div>
+                    <div class="day-header">Seg</div>
+                    <div class="day-header">Ter</div>
+                    <div class="day-header">Qua</div>
+                    <div class="day-header">Qui</div>
+                    <div class="day-header">Sex</div>
+                    <div class="day-header">Sáb</div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="widget">
+                    <h3>📊 Estatísticas do Mês</h3>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalJobs">12</div>
+                            <div class="stat-label">Total de Jobs</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="completedJobs">8</div>
+                            <div class="stat-label">Concluídos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h3>📅 Agendamentos de Hoje</h3>
+                    <div class="events-today" id="todayEvents">
+                        <div class="event-item agendado">
+                            <div class="event-time">09:00</div>
+                            <div class="event-title">Guarda-roupa 6 portas</div>
+                            <div class="event-client">Cliente: Maria Silva</div>
+                            <span class="status-badge status-agendado">Agendado</span>
+                        </div>
+                        <div class="event-item em-andamento">
+                            <div class="event-time">14:00</div>
+                            <div class="event-title">Cozinha Completa</div>
+                            <div class="event-client">Cliente: João Santos</div>
+                            <span class="status-badge status-em-andamento">Em Andamento</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget">
+                    <h3>🔧 Tipos de Móveis</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                        <span class="status-badge status-agendado">Guarda-roupas</span>
+                        <span class="status-badge status-em-andamento">Cozinhas</span>
+                        <span class="status-badge status-concluido">Estantes</span>
+                        <span class="status-badge status-cancelado">Mesas</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>📝 Novo Agendamento</h2>
+            
+            <form class="add-event-form" onsubmit="addEvent(event)">
+                <div class="form-group">
+                    <label>Cliente:</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Telefone:</label>
+                    <input type="tel" id="clientPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Data:</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Horário:</label>
+                    <input type="time" id="eventTime" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Tipo de Móvel:</label>
+                    <select id="furnitureType" required>
+                        <option value="">Selecione...</option>
+                        <option value="Guarda-roupa">Guarda-roupa</option>
+                        <option value="Cozinha">Cozinha</option>
+                        <option value="Estante">Estante</option>
+                        <option value="Mesa">Mesa</option>
+                        <option value="Cama">Cama</option>
+                        <option value="Sofá">Sofá</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Endereço:</label>
+                    <textarea id="address" placeholder="Rua, número, bairro..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Observações:</label>
+                    <textarea id="notes" placeholder="Detalhes importantes sobre o trabalho..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Valor Estimado (R$):</label>
+                    <input type="number" id="estimatedValue" step="0.01" min="0">
+                </div>
+                
+                <button type="submit" class="btn-primary">Salvar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
